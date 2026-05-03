@@ -32,7 +32,7 @@ PRNC replaces that fragmented workflow with **four specialized assessment agents
 
 ```text
 ┌─────────────────┐     ┌────────────────────┐     ┌─────────────────────┐     ┌──────────────────┐
-│  Geopolitical   │────▶│  Logistics Route   │────▶│  Inventory Exposure │────▶│  Risk Synthesis  │
+│  Geopolitical   │────>│  Logistics Route   │────>│  Inventory Exposure │────>│  Risk Synthesis  │
 │  Assessment     │     │  Evaluation        │     │  Analysis           │     │  & Mitigation    │
 └─────────────────┘     └────────────────────┘     └─────────────────────┘     └──────────────────┘
         │                        │                          │                          │
@@ -63,7 +63,13 @@ PRNC replaces that fragmented workflow with **four specialized assessment agents
 - `pip` package manager
 - (Optional) A free Google Gemini API key — [get one here](https://aistudio.google.com/apikey)
 
-### Install
+### Install from PyPI
+
+```bash
+pip install procurement-risk-nerve-center
+```
+
+### Install from Source
 
 ```bash
 git clone https://github.com/hrshtgo/procurement-risk-nerve-center.git
@@ -76,13 +82,15 @@ python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
 
-pip install -r requirements.txt
+pip install .
 ```
 
 ### Run
 
 ```bash
-python main.py
+prnc               # if installed via pip
+python -m prnc     # alternative invocation
+python main.py     # if running from source
 ```
 
 You'll see an interactive menu:
@@ -104,7 +112,7 @@ You'll see an interactive menu:
 
 ```bash
 # Force all pipeline stages (disable conditional skip)
-python main.py --no-skip
+prnc --no-skip
 ```
 
 ---
@@ -283,12 +291,12 @@ class OpenAIClient(LLMClient):
 
 Replace the static lookup dictionaries in `prnc/agents/` with live API calls:
 
-| Data Source | Integration Point | Example |
-|---|---|---|
-| **News/intelligence feeds** | `geopolitical.py` | GDELT, Event Registry, or RSS feeds for real-time conflict signals |
-| **Shipping APIs** | `logistics.py` | MarineTraffic, Flexport, or Project44 for live vessel tracking and port congestion |
-| **ERP / WMS systems** | `inventory.py` | SAP, Oracle, or NetSuite APIs for real inventory positions and demand history |
-| **Financial data** | New `financial.py` agent | Dun & Bradstreet, CreditSafe for supplier credit risk scoring |
+| Data Source                 | Integration Point        | Example                                                                            |
+|-----------------------------|--------------------------|------------------------------------------------------------------------------------|
+| **News/intelligence feeds** | `geopolitical.py`        | GDELT, Event Registry, or RSS feeds for real-time conflict signals                 |
+| **Shipping APIs**           | `logistics.py`           | MarineTraffic, Flexport, or Project44 for live vessel tracking and port congestion |
+| **ERP / WMS systems**       | `inventory.py`           | SAP, Oracle, or NetSuite APIs for real inventory positions and demand history      |
+| **Financial data**          | New `financial.py` agent | Dun & Bradstreet, CreditSafe for supplier credit risk scoring                      |
 
 ### Customize Scoring Weights
 
@@ -304,11 +312,13 @@ export PRNC_WEIGHT_INV=0.25
 export PRNC_THRESHOLD_HIGH=0.50
 ```
 
-### Install as a Package
+### Install as a Package (Development)
 
-PRNC includes a `pyproject.toml` for installation as a Python package:
+For local development with an editable installation:
 
 ```bash
+git clone https://github.com/hrshtgo/procurement-risk-nerve-center.git
+cd procurement-risk-nerve-center
 pip install -e .   # editable/development install
 prnc               # run from anywhere
 python -m prnc     # alternative invocation
