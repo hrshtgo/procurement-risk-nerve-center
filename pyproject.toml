@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procurement-risk-nerve-center"
+version = "1.0.0"
+description = "A quantitative, multi-agent risk orchestration framework for procurement teams — powered by LangGraph and Google Gemini AI."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Harshit Gogia"},
+]
+requires-python = ">=3.10"
+keywords = ["procurement", "risk", "langgraph", "gemini", "multi-agent", "supply-chain"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "langgraph>=0.2.0",
+    "typing-extensions>=4.0",
+    "python-dotenv>=1.0",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://github.com/hrshtgo/procurement-risk-nerve-center"
+Repository = "https://github.com/hrshtgo/procurement-risk-nerve-center"
+Issues = "https://github.com/hrshtgo/procurement-risk-nerve-center/issues"
+
+[project.scripts]
+prnc = "prnc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["prnc*"]
+
+[tool.setuptools.package-data]
+prnc = ["py.typed"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
