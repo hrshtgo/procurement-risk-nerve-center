@@ -7,7 +7,7 @@ name = "procurement-risk-nerve-center"
 version = "1.0.0"
 description = "A quantitative, multi-agent risk orchestration framework for procurement teams — powered by LangGraph and Google Gemini AI."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 authors = [
     {name = "Harshit Gogia"},
 ]
@@ -16,7 +16,6 @@ keywords = ["procurement", "risk", "langgraph", "gemini", "multi-agent", "supply
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
